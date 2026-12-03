@@ -1,0 +1,11 @@
+# One-click deploy on https://render.com ("New -> Blueprint"):
+# Gives you a free public wss://<service-name>.onrender.com relay URL.
+services:
+  - type: web
+    name: wire-relay
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: WIRE_MAX_ROOMS
+        value: "2000"

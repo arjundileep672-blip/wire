@@ -1,0 +1,25 @@
+# Deploy on https://fly.io:  fly launch --copy-config
+# Gives you wss://<your-app-name>.fly.dev with automatic TLS.
+app = "wire-relay"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8765"
+  WIRE_HOST = "0.0.0.0"
+  WIRE_MAX_ROOMS = "2000"
+
+[http_service]
+  internal_port = 8765
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "5s"
+    method = "GET"
+    path = "/health"
