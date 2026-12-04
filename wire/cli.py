@@ -17,7 +17,7 @@ import sys
 
 from .client import check_relay_url
 from .pairing import ensure_dev_pairing, join_from_invite, pair_with_contact
-from .profile import Profile
+from .profile import PUBLIC_RELAY_URL, Profile
 from .relay import run_relay
 
 
@@ -138,7 +138,7 @@ def cmd_config(args) -> None:
         profile.save()
     print(f"Profile:        {profile.name}")
     print(f"Display name:   {profile.config.get('my_name') or '(not set)'}")
-    print(f"Default relay:  {profile.config.get('default_relay') or '(not set)'}")
+    print(f"Default relay:  {profile.config.get('default_relay') or PUBLIC_RELAY_URL or '(not set)'}")
     print(f"Contacts:       {len(profile.list_contacts())}")
 
 

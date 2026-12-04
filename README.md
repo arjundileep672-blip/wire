@@ -41,25 +41,13 @@ pip install -e .                  :: use -e ".[dev]" to also install pytest
 
 ## 2. Chat with anyone across different networks
 
-### Step A — Deploy one shared relay once (free, ~2 minutes)
+Wire ships preconfigured with the shared public relay **`wss://wire-relay.onrender.com`** (you can also self-host your own — see [Self-hosting a relay](#self-hosting-a-relay-optional) below).
 
-Anyone can host a shared Wire relay that serves all users:
-
-- **Render.com (free tier with automatic `wss://` TLS)**: Push this repo to GitHub → **New + → Blueprint** on Render → select the repo. Render reads [`render.yaml`](render.yaml) and gives you `wss://wire-relay-xxxx.onrender.com`.
-- **Fly.io**: Run `fly launch --copy-config` (uses [`fly.toml`](fly.toml) + [`Dockerfile`](Dockerfile)) → gives you `wss://<app>.fly.dev`.
-- **Any VPS with Docker or Caddy**:
-  ```bash
-  docker build -t wire-relay . && docker run -d -p 127.0.0.1:8765:8765 wire-relay
-  ```
-  With a 3-line `Caddyfile` (`wire.example.com { reverse_proxy 127.0.0.1:8765 }`) for automatic HTTPS/`wss://`.
-
-> **Tip for project maintainers:** If you want everyone who installs your fork to connect to your hosted relay automatically with zero flags, set `PUBLIC_RELAY_URL = "wss://your-relay..."` in [`wire/profile.py`](wire/profile.py).
-
-### Step B — Pair from your own terminals (no server access needed)
+### Step A — Pair from your own terminals (no server setup needed)
 
 **On your laptop:**
 ```bash
-wire config --relay wss://your-relay.onrender.com --name arjun   # once
+wire config --name arjun   # optional: set your display name once
 wire pair mira
 ```
 Wire creates two separate 256-bit tokens (keeping only yours) and prints an invite command for Mira:
@@ -80,9 +68,21 @@ wire chat mira
 
 Want to chat with someone else too? Just run `wire pair sam`, send Sam his invite, and switch anytime with `wire chat sam` (`wire contacts` lists everyone).
 
-### Step C — Verify keys once
+### Step B — Verify keys once
 
 Both of you type `/verify`, compare the 60-digit safety number on a quick phone call or in person, and type `/verify confirm`. If a verified contact's key ever changes, Wire **pauses sending** and shows the old and new fingerprints until you re-verify.
+
+### Self-hosting a relay (optional)
+
+Anyone can host their own Wire relay (and point to it with `wire config --relay wss://...` or `PUBLIC_RELAY_URL` in [`wire/profile.py`](wire/profile.py)):
+
+- **Render.com (free tier with automatic `wss://` TLS)**: Push this repo to GitHub → **New + → Web Service / Blueprint** on Render → select the repo ([`render.yaml`](render.yaml)).
+- **Fly.io**: Run `fly launch --copy-config` (uses [`fly.toml`](fly.toml) + [`Dockerfile`](Dockerfile)) → gives you `wss://<app>.fly.dev`.
+- **Any VPS with Docker or Caddy**:
+  ```bash
+  docker build -t wire-relay . && docker run -d -p 127.0.0.1:8765:8765 wire-relay
+  ```
+  With a 3-line `Caddyfile` (`wire.example.com { reverse_proxy 127.0.0.1:8765 }`) for automatic HTTPS/`wss://`.
 
 ---
 

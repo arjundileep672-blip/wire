@@ -23,7 +23,7 @@ from nacl.public import PrivateKey
 
 # If you host a shared public relay for everyone installing your fork/package,
 # put its wss:// URL here (users can still override via WIRE_RELAY or `wire config`).
-PUBLIC_RELAY_URL = ""
+PUBLIC_RELAY_URL = "wss://wire-relay.onrender.com"
 
 
 def wire_home() -> Path:
